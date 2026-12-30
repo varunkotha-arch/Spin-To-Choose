@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Decision Roulette - Spin To Choose</title>
+	<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+	<header class="header">
+		<div class="container header-inner">
+			<h1>🎡 Decision Roulette</h1>
+			<div class="presets">
+				<button class="preset-btn active" data-preset="food">Food</button>
+				<button class="preset-btn" data-preset="movies">Movies</button>
+				<button class="preset-btn" data-preset="weekend">Weekend</button>
+				<button id="reset-btn" class="reset-btn">Reset</button>
+			</div>
+		</div>
+	</header>	
+	<main class="container roulette-layout">
+		<section class="panel wheel-panel">
+			<div class="wheel-wrapper">
+				<div class="pointer" aria-hidden="true">▼</div>
+				<canvas id="wheel" width="420" height="420"></canvas>
+			</div>
+			<button id="spin-btn" class="btn-primary">Spin the Wheel</button>
+			<div id="result" class="result-banner" aria-live="polite">
+				Click <strong>Spin the Wheel</strong> to pick!
+			</div>
+		</section>
+		<section class="panel options-panel">
+			<h2>Your Choices</h2>
+			
+			<form id="add-form" class="add-form">
+				<input
+					id="option-input"
+					type="text"
+					placeholder="Add a restaurant, movie, or idea.."
+					maxlength="256"
+					required
+				/>
+				<button type="submit" class="btn-secondary">Add</button>
+			</form>
+
+			<ul id="options-list" class="options-list"></ul>
+			<div class="history-box">
+				<h3>Recent Picks</h3>
+				<ul id="history-list" class="history-list"></ul>
+			</div>
+		</section>
+	</main>
+	<script src="script.js"></script>
+</body>
+</html>
